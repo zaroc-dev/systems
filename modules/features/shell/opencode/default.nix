@@ -1,8 +1,11 @@
 { inputs, moduleWithSystem, ... }: {
 
   flake.modules.nixos.opencode = moduleWithSystem (
-    { self' }: {
-      environment.systemPackages = [ self'.packages.opencode ];
+    { self', pkgs, ... }: {
+      environment.systemPackages = [
+        self'.packages.opencode
+        pkgs.claude-code
+      ];
     }
   );
 
