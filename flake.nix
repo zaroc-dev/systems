@@ -16,6 +16,21 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
+    plasma-tokyo-night = {
+      url = "github:Jayy-Dev/Plasma-Tokyo-Night/plasma-6";
+      flake = false;
+    };
+
+    kvantum-tokyo-night = {
+      url = "github:0xsch1zo/Kvantum-Tokyo-Night";
+      flake = false;
+    };
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
 
     home-manager = {

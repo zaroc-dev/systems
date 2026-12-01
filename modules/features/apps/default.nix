@@ -9,6 +9,10 @@
   };
 
   flake.modules.homeManager.apps = { ... }: {
-    imports = with self.modules.homeManager; [ zed vscode ];
+    imports = with self.modules.homeManager; [
+      zed
+      vscode
+      browsers
+    ];
   };
 }

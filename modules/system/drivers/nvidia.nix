@@ -4,6 +4,9 @@
 
     boot = {
       blacklistedKernelModules = [ "nouveau" ];
+      kernelModules = lib.mkIf config.hardware.nvidia.enabled [
+        "nvidia_uvm"
+      ];
       initrd.kernelModules = lib.mkIf config.hardware.nvidia.enabled [
         "nvidia"
         "nvidia_modeset"

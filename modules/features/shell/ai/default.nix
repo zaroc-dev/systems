@@ -1,10 +1,12 @@
 { inputs, moduleWithSystem, ... }: {
 
-  flake.modules.nixos.opencode = moduleWithSystem (
+  flake.modules.nixos.ai = moduleWithSystem (
     { self', pkgs, ... }: {
       environment.systemPackages = [
         self'.packages.opencode
         pkgs.claude-code
+        pkgs.antigravity-cli
+        pkgs.pi-coding-agent
       ];
     }
   );

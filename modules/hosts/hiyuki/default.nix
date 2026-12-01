@@ -25,6 +25,7 @@ in
     homeModules = with flakeModules.homeManager; [
       theme
       apps
+      desktop
     ];
   };
 }

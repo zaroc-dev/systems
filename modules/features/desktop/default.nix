@@ -1,11 +1,11 @@
 { self, ... }: {
-  flake.modules.nixos.desktop = { pkgs, ... }: {
+  flake.modules.nixos.desktop = { pkgs, lib, ... }: {
     imports = with self.modules.nixos; [
       avatar
       sddm
       kitty
       niri
-      gnome
+      kde
     ];
 
     services = {
@@ -23,6 +23,8 @@
       '';
     };
 
+    services.displayManager.defaultSession = lib.mkForce "plasma";
+
     environment.systemPackages = with pkgs; [
       nautilus
       loupe
@@ -33,5 +35,9 @@
       gnome-calendar
       gnome-software
     ];
+  };
+
+  flake.modules.homeManager.desktop = { ... }: {
+    imports = with self.modules.homeManager; [ kde ];
   };
 }

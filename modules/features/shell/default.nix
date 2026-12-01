@@ -7,7 +7,7 @@
       starship
       git
       tmux
-      opencode
+      ai
     ];
   };
 }
