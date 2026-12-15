@@ -1,10 +1,15 @@
 { self, ... }: {
-  flake.modules.nixos.apps = { ... }: {
+  flake.modules.nixos.apps = { pkgs, ... }: {
     imports = with self.modules.nixos; [
       discord
       spotify
       matlab
       browsers
+    ];
+
+    environment.systemPackages = with pkgs; [
+      obsidian
+      t3code
     ];
   };
 

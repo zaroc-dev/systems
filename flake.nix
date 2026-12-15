@@ -9,6 +9,8 @@
 
     nvim.url = "github:zaroc-dev/nvim";
 
+    nixcord.url = "github:4evy/nixcord/c31aba5b84ed189084dbf4ed1a5ced18d93db139";
+
     wrappers.url = "github:nix-community/nix-wrapper-modules";
 
     yuki = {

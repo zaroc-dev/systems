@@ -14,6 +14,10 @@
         ];
       };
 
+      services.udev.packages = with pkgs; [
+        game-devices-udev-rules
+      ];
+
       programs.gamemode.enable = true;
       programs.gamescope.enable = true;
 
@@ -23,6 +27,7 @@
 
       environment.systemPackages = with pkgs; [
         prismlauncher
+        eden
       ];
     };
 

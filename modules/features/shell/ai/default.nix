@@ -6,6 +6,7 @@
         self'.packages.opencode
         pkgs.claude-code
         pkgs.antigravity-cli
+        pkgs.antigravity-acp
         pkgs.pi-coding-agent
       ];
     }

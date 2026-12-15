@@ -11,9 +11,14 @@
       programs.niri = {
         enable = true;
         package = self'.packages.niri;
+        useNautilus = true;
       };
 
       environment.systemPackages = [ self'.packages.noctalia ];
+
+      xdg.portal.config.niri = {
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      };
     }
   );
   perSystem =
@@ -36,7 +41,10 @@
               (lib.getExe pkgs.xwayland-satellite)
               (lib.getExe self'.packages.noctalia)
             ];
-
+            environment = {
+              QT_QPA_PLATFORMTHEME = "kde";
+              XDG_CURRENT_DESKTOP = "niri";
+            };
             xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
 
             prefer-no-csd = { };

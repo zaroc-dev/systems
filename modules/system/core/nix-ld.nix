@@ -4,10 +4,11 @@
       programs.nix-ld = {
         enable = true;
         libraries = with pkgs; [
-          stdenv.cc.cc
+          stdenv.cc.cc.lib
           util-linux
           zlib
           libusb1
+          openssl
         ];
       };
     }

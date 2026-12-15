@@ -34,6 +34,7 @@
       gnome-system-monitor
       gnome-calendar
       gnome-software
+      wl-clipboard
     ];
   };
 

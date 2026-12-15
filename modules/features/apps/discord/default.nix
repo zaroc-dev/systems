@@ -1,7 +1,7 @@
-{ ... }: {
-  flake.modules.nixos.discord = { pkgs, ... }: {
-    environment.systemPackages = with pkgs; [
-      vesktop
-    ];
-  };
+{ moduleWithSystem, ... }: {
+  flake.modules.nixos.discord = moduleWithSystem (
+    { inputs', ... }: {
+      environment.systemPackages = [ inputs'.nixcord.packages.discord-phoenix-stable ];
+    }
+  );
 }
