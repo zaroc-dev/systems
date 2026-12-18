@@ -62,7 +62,13 @@ in
           commit.gpgSign = true;
           tag.gpgSign = true;
           pull.rebase = true;
-
+          core.pager = lib.getExe pkgs.delta;
+          interactive.diffFilter = "${lib.getExe pkgs.delta} --color-only";
+          delta = {
+            navigate = true;
+            dark = true;
+          };
+          merge.conflictStyle = "zdiff3";
           credential =
             let
               gh = [

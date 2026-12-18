@@ -12,9 +12,19 @@
         promptInit = "";
       };
 
-      users.defaultUserShell = self'.packages.zsh;
+      environment.systemPackages = with pkgs; [
+        zoxide
+        fzf
+        fd
+        nix-search-tv
+        jq
+        yazi
+        btop
+        ripgrep
+        self'.packages.tealdeer
+      ];
 
-      environment.systemPackages = with pkgs; [ zoxide ];
+      users.defaultUserShell = self'.packages.zsh;
     }
   );
 
@@ -44,6 +54,8 @@
               cat = lib.getExe pkgs.bat;
               vim = "nvim";
 
+              ff = lib.getExe pkgs.fzf;
+
               gs = "git status";
               ga = "git add";
               gc = "git commit";
@@ -67,6 +79,7 @@
               dl = "docker logs -f";
               dps = "docker ps";
 
+              ns = "${lib.getExe pkgs.nix-search-tv} print | ${lib.getExe pkgs.fzf} --preview '${lib.getExe pkgs.nix-search-tv} preview {}' --scheme history";
               nrs = "sudo nixos-rebuild switch --flake ~/systems";
               nrt = "sudo nixos-rebuild test --flake ~/systems";
               nfu = "nix flake update --flake ~/systems";
