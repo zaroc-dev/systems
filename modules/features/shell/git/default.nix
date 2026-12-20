@@ -63,6 +63,7 @@ in
           tag.gpgSign = true;
           pull.rebase = true;
           core.pager = lib.getExe pkgs.delta;
+          push.autoSetupRemote = true;
           interactive.diffFilter = "${lib.getExe pkgs.delta} --color-only";
           delta = {
             navigate = true;

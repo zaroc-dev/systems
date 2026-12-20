@@ -14,6 +14,7 @@ in
       desktop
       theme
       core
+      secure-boot
       gaming
       nvidia
       input

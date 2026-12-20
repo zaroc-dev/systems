@@ -13,6 +13,7 @@
       nix-ld
       bluetooth
       graphics
+      mouse
     ];
   };
 }

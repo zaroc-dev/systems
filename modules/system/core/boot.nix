@@ -23,8 +23,6 @@
             efiSupport = true;
             enableEditor = false;
 
-            secureBoot.enable = false;
-
             style = {
               wallpapers = [ (self + "/assets/wallpapers/fractal.png") ];
               wallpaperStyle = "stretched";
