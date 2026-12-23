@@ -5,6 +5,7 @@
       spotify
       matlab
       browsers
+      webapps
     ];
 
     environment.systemPackages = with pkgs; [

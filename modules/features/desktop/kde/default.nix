@@ -41,6 +41,10 @@
           cursorTheme = "Bibata-Modern-Classic";
         };
 
+        # KDE apps keep KWallet, but gnome-keyring stays the Secret Service
+        # because it holds Brave's cookie key (--password-store=gnome-libsecret).
+        configFile."kwalletrc"."org.freedesktop.secrets"."apiEnabled" = false;
+
         kwin.virtualDesktops = {
           number = 4;
           rows = 1;

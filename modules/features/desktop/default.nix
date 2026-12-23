@@ -11,6 +11,20 @@
     services = {
       flatpak.enable = true;
       gvfs.enable = true;
+      gnome.gnome-keyring.enable = true;
+    };
+
+    security.pam.services.sddm.enableGnomeKeyring = true;
+
+    xdg.mime.defaultApplications = {
+      "inode/directory" = "org.gnome.Nautilus.desktop";
+      "application/pdf" = "org.gnome.Papers.desktop";
+      "image/*" = "org.gnome.Loupe.desktop";
+      "application/zip" = "org.gnome.FileRoller.desktop";
+      "application/x-7z-compressed" = "org.gnome.FileRoller.desktop";
+      "application/x-compressed-tar" = "org.gnome.FileRoller.desktop";
+      "application/x-tar" = "org.gnome.FileRoller.desktop";
+      "application/vnd.rar" = "org.gnome.FileRoller.desktop";
     };
 
     systemd.services.flatpak-repo = {

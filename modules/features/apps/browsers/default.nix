@@ -2,7 +2,7 @@
 
   flake.modules.nixos.browsers = { pkgs, ... }: {
     imports = with self.modules.nixos; [
-      zen
+      brave
     ];
 
     environment.systemPackages = with pkgs; [

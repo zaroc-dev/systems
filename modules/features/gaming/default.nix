@@ -28,6 +28,7 @@
       environment.systemPackages = with pkgs; [
         prismlauncher
         eden
+        protonplus
       ];
     };
 

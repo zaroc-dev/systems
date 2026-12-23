@@ -22,11 +22,10 @@ window-rule {
 
 window-rule {
     match app-id="vesktop"
-    match app-id="brave"
+    match app-id="brave-browser"
     match app-id="code"
     match app-id="nautilus"
     match app-id="steam"
-    match app-id="zen"
     match app-id="Spotify"
     match app-id="dev.zed.Zed"
     draw-border-with-background false
